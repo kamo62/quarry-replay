@@ -1,0 +1,4 @@
+{
+  "Support first": {"initial_route": "haul detour", "initial_delivery_minute": 12, "end_minute": 24, "end_stockpile": 8},
+  "Remote first": {"initial_route": "haul direct", "initial_delivery_minute": 5, "end_minute": 17, "end_stockpile": 8}
+}
