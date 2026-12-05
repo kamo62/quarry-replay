@@ -2,7 +2,7 @@
 
 ## What I want to build
 
-I want to build a mine planning simulator where I can load a survey, see the pit in 3D, click a bench and try a different shift plan. The starter uses public terrain from Mogalakwena and an invented shift. What I want to solve is what happens when the mine is halfway through a shift and the road it was counting on goes underwater. If I send trucks to another bench, can I keep the plant fed, what does that do to the amount of metal we recover, and can the crews still get out of where I sent them? I want to see how one change runs through the rest of the shift.
+I want to build a mine planning simulator where I can load a survey, see the pit in 3D, click a bench and try a different shift plan. The starter uses a quarry and shift we’ve made up so we can check the results ourselves. What I want to solve is what happens when the mine is halfway through a shift and the road it was counting on goes underwater. If I send trucks to another bench, can I keep the plant fed, what does that do to the amount of metal we recover, and can the crews still get out of where I sent them? I want to see how one change runs through the rest of the shift.
 
 ## What I want working at the end
 
@@ -10,4 +10,4 @@ I want to start with one pit and be able to rewind to just before a road closes,
 
 ## Stack and desktop
 
-Rust for the simulator, Python for the checks and Blender automation, and plain HTML, CSS and JavaScript for the browser. The starter ships with the terrain crop and Blender export, and runs offline on the CPU with the synthetic site data in the repo. The project code and original fixtures are MIT. The public terrain has its own redistribution permission in the data folder.
+Rust for the simulator, Python for the checks and Blender automation, and plain HTML, CSS and JavaScript for the browser. The starter ships with the synthetic terrain and Blender export, and runs offline on the CPU with the fixture data in the repo. The project code, terrain and fixtures are MIT.
