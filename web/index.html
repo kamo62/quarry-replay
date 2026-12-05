@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quarry Replay</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="site">MOGALAKWENA NORTH / SYNTHETIC SHIFT</p>
+      <h1>Quarry Replay</h1>
+      <p>Choose a bench and replay the same storm to compare haul access and ore deliveries.</p>
+    </header>
+    <p id="error" role="alert" hidden></p>
+    <div class="workspace">
+      <section class="terrain" aria-label="Pit terrain and routes">
+        <canvas id="pit" width="900" height="540" aria-hidden="true"></canvas>
+        <div class="controls">
+          <label for="angle">View angle</label>
+          <input id="angle" type="range" min="-75" max="75" value="-32" disabled>
+          <span class="legend">Solid routes open · Dashed routes closed</span>
+        </div>
+      </section>
+      <aside>
+        <fieldset id="benches" disabled>
+          <legend>Bench to work</legend>
+          <label><input type="radio" name="bench" value="lower" checked> Lower bench</label>
+          <label><input type="radio" name="bench" value="west"> West bench</label>
+        </fieldset>
+        <dl>
+          <div><dt>Sump</dt><dd id="water">—</dd></div>
+          <div><dt>Ore delivered</dt><dd id="tonnes">—</dd></div>
+          <div><dt>Estimated recovered gold</dt><dd id="gold">—</dd></div>
+        </dl>
+        <ul id="access" aria-label="Route status"></ul>
+        <p id="event"></p>
+      </aside>
+    </div>
+    <div class="controls timeline">
+      <button id="play" type="button" disabled>Play</button>
+      <label for="minute">Shift minute</label>
+      <input id="minute" type="range" min="0" max="60" value="0" disabled>
+      <output id="clock" for="minute">00 / 60</output>
+    </div>
+    <footer>Public terrain for visual context. Bench locations, roads, rainfall and ore data are synthetic. <a href="../map-data/README.md">Terrain source and licence</a></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,3 @@
+id,tonnes_per_load,grade_g_per_tonne,recovery_percent,haul_minutes
+lower,100,3,80,15
+west,100,2,80,15
