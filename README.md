@@ -28,4 +28,4 @@ The current synthetic inputs are [the bench CSV](fixtures/shift.csv) and [the la
 
 The earlier four-cell replay is still available with `cargo run --quiet --offline --locked > out/trace.json`. Validate it with `python3 scripts/check_trace.py out/trace.json` or animate it with `blender --background --factory-startup --python-exit-code 1 --python scripts/build_scene.py -- out/trace.json out/quarry.blend --preview`.
 
-See [the model, hand-worked checks and the next build](docs/MODEL.md), and [the Meridian brief](docs/MERIDIAN.md).
+See [the model and hand-worked checks](docs/MODEL.md) and [the project roadmap](Roadmap.md).
