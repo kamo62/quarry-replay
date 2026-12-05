@@ -149,8 +149,10 @@ function show({ terrain, layout, model, plans }) {
     ctx.fill();
     ctx.strokeStyle = '#182019';
     ctx.lineWidth = 4;
-    ctx.strokeText(label, x + 10, y - 7);
-    ctx.fillText(label, x + 10, y - 7);
+    ctx.textAlign = id === 'lower' ? 'right' : 'left';
+    const labelX = x + (id === 'lower' ? -10 : 10);
+    ctx.strokeText(label, labelX, y - 7);
+    ctx.fillText(label, labelX, y - 7);
   }
   get('clock').value = `${minute.value.padStart(2, '0')} / 60`;
   minute.setAttribute('aria-valuetext', `Minute ${minute.value} of 60`);
@@ -176,7 +178,7 @@ function stop() {
 
 try {
   const [mesh, terrain, layout, trace] = await Promise.all([
-    load('../map-data/mogalakwena.glb', 'arrayBuffer'), load('../map-data/mogalakwena.json'),
+    load('../map-data/synthetic-pit.glb', 'arrayBuffer'), load('../map-data/synthetic-pit.json'),
     load('../fixtures/layout.json'), load('../out/shift.json'),
   ]);
   const data = { model: readTerrain(mesh), terrain, layout, plans: trace.plans };
