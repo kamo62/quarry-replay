@@ -1,3 +1,5 @@
+mod shift;
+
 const CUT_VOLUME: u32 = 4;
 const INITIAL_TERRAIN: [u32; 4] = [6, 6, 2, 6];
 const TOTAL_VOLUME: u32 = 20;
@@ -136,6 +138,14 @@ fn print_scenario(name: &str, events: &[Event]) {
 }
 
 fn main() {
+    match std::env::args().skip(1).collect::<Vec<_>>().as_slice() {
+        [] => {}
+        [command] if command == "shift" => return shift::print(),
+        _ => {
+            eprintln!("Usage: quarry-replay [shift]");
+            std::process::exit(2);
+        }
+    }
     println!("{{\"scenarios\": [");
     print_scenario("Support first", &scenario(Cell::Support, Cell::Remote));
     println!(",");
